@@ -22,11 +22,13 @@
 </template>
 
 <script>
+import { updatePassword } from '../api'
+
 export default {
   data() {
     var validatePass2 = (rule, value, callback) => {
-      if (value === '') { callback(new Error('请再次输入密码')); } 
-      else if (value !== this.pwdForm.newPwd) { callback(new Error('两次输入密码不一致!')); } 
+      if (value === '') { callback(new Error('请再次输入密码')); }
+      else if (value !== this.pwdForm.newPwd) { callback(new Error('两次输入密码不一致!')); }
       else { callback(); }
     };
     return {
@@ -39,8 +41,19 @@ export default {
   },
   methods: {
     submitForm() {
-      this.$refs.pwdForm.validate((valid) => {
-        if (valid) { this.$message.success('密码修改成功'); }
+      this.$refs.pwdForm.validate(async (valid) => {
+        if (!valid) return;
+        try {
+          const res = await updatePassword(this.pwdForm.username, this.pwdForm.oldPwd, this.pwdForm.newPwd);
+          if (res.data.code === 200) {
+            this.$message.success('密码修改成功');
+            this.$router.push('/login');
+          } else {
+            this.$message.error(res.data.message);
+          }
+        } catch (e) {
+          this.$message.error('网络错误，请检查后端是否启动');
+        }
       });
     }
   }
@@ -48,5 +61,5 @@ export default {
 </script>
 <style scoped>
 /* 引入前文的通用样式 */
-@import '../assets/login-style.css'; 
+@import '../assets/login-style.css';
 </style>

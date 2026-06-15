@@ -12,6 +12,7 @@ const routes = [
   {
     path: '/home',
     component: Layout,
+    meta: { requiresAuth: true },
     children: [
       { path: 'front', component: () => import('../views/Home.vue') },
       { path: 'user', component: () => import('../views/UserList.vue') },
@@ -21,4 +22,19 @@ const routes = [
 ]
 
 const router = new VueRouter({ routes })
+
+// 路由守卫：未登录时跳转到登录页
+router.beforeEach((to, from, next) => {
+  if (to.matched.some(record => record.meta.requiresAuth)) {
+    const userInfo = localStorage.getItem('userInfo');
+    if (!userInfo) {
+      next('/login');
+    } else {
+      next();
+    }
+  } else {
+    next();
+  }
+})
+
 export default router

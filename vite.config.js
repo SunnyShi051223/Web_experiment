@@ -6,6 +6,16 @@ export default defineConfig({
   root: '.',
   server: {
     port: 5173,
-    host: true
+    host: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8088',
+        changeOrigin: true
+      },
+      '/upload': {
+        target: 'http://localhost:8088',
+        changeOrigin: true
+      }
+    }
   }
 })

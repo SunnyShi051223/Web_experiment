@@ -8,7 +8,7 @@
           <el-button type="success" class="oauth-btn"><i class="fab fa-weixin"></i> 微信登录</el-button>
           <el-button type="info" class="oauth-btn" plain><i class="fab fa-alipay"></i> 支付宝登录</el-button>
         </div>
-        
+
         <div class="divider"></div>
 
         <div class="right-section">
@@ -23,7 +23,7 @@
           </el-form>
         </div>
       </div>
-      
+
       <div class="login-footer">
         <router-link to="/register" class="footer-link">注册用户</router-link>
         <router-link to="/updatePwd" class="footer-link">修改密码</router-link>
@@ -33,6 +33,8 @@
 </template>
 
 <script>
+import { login } from '../api'
+
 export default {
   data() {
     return {
@@ -40,8 +42,19 @@ export default {
     };
   },
   methods: {
-    handleLogin() {
-      this.$router.push('/home/front');
+    async handleLogin() {
+      try {
+        const res = await login(this.loginForm.username, this.loginForm.password);
+        if (res.data.code === 200) {
+          localStorage.setItem('userInfo', JSON.stringify(res.data.data));
+          this.$message.success('登录成功');
+          this.$router.push('/home/front');
+        } else {
+          this.$message.error(res.data.message);
+        }
+      } catch (e) {
+        this.$message.error('网络错误，请检查后端是否启动');
+      }
     }
   }
 };
