@@ -16,7 +16,7 @@
     <artifactId>web1</artifactId>
     <version>1.0.0</version>
     <name>web1</name>
-    <description>Web1 实验项目 - SpringBoot后端</description>
+    <description>Web 实验项目</description>
 
     <properties>
         <java.version>17</java.version>

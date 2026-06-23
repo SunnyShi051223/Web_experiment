@@ -3,6 +3,8 @@ package com.web1.service.impl;
 import com.web1.entity.User;
 import com.web1.mapper.UserMapper;
 import com.web1.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,12 +15,15 @@ import java.util.Map;
 @Service
 public class UserServiceImpl implements UserService {
 
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
+
     @Autowired
     private UserMapper userMapper;
 
     /** 用户注册 */
     @Override
     public Map<String, Object> register(String username, String password, String email, String birthday, String avatar) {
+        log.info("=== Service.register() 被调用，用户名：{}", username);
         Map<String, Object> result = new HashMap<>();
 
         if (username == null || username.trim().isEmpty()) {
@@ -59,6 +64,7 @@ public class UserServiceImpl implements UserService {
     /** 用户登录 */
     @Override
     public Map<String, Object> login(String username, String password) {
+        log.info("=== Service.login() 被调用，用户名：{}", username);
         Map<String, Object> result = new HashMap<>();
 
         if (username == null || username.trim().isEmpty()) {
@@ -96,6 +102,7 @@ public class UserServiceImpl implements UserService {
     /** 修改密码 */
     @Override
     public Map<String, Object> updatePassword(String username, String oldPassword, String newPassword) {
+        log.info("=== Service.updatePassword() 被调用，用户名：{}", username);
         Map<String, Object> result = new HashMap<>();
 
         User user = userMapper.findByUsername(username);
@@ -119,6 +126,7 @@ public class UserServiceImpl implements UserService {
     /** 获取用户列表（分页+搜索） - 管理员看全部，普通用户只看自己 */
     @Override
     public Map<String, Object> getUserList(int page, int pageSize, String keyword, Long userId, boolean isAdmin) {
+        log.info("=== Service.getUserList() 被调用，userId：{}，角色：{}", userId, isAdmin ? "管理员" : "普通用户");
         Map<String, Object> result = new HashMap<>();
 
         if (!isAdmin) {

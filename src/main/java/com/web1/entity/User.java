@@ -7,6 +7,7 @@ public class User {
     private String email;
     private String birthday;
     private String avatar;
+    private String role;
     private String createTime;
 
     public Long getId() { return id; }
@@ -21,6 +22,8 @@ public class User {
     public void setBirthday(String birthday) { this.birthday = birthday; }
     public String getAvatar() { return avatar; }
     public void setAvatar(String avatar) { this.avatar = avatar; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
     public String getCreateTime() { return createTime; }
     public void setCreateTime(String createTime) { this.createTime = createTime; }
 }
